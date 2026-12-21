@@ -2,39 +2,620 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>모바일 청첩장 준비 중</title>
-<meta name="robots" content="noindex">
-<meta property="og:title" content="모바일 청첩장 준비 중">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이원진 ♥ 장서영 결혼합니다</title>
+<meta name="description" content="2027년 4월 18일 일요일 · 파주 퍼스트가든">
+<!-- 카카오톡·문자 링크 미리보기 (카카오는 JS를 읽지 않으므로 여기서 직접 수정) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wedding28.github.io/">
+<meta property="og:title" content="이원진 ♥ 장서영 결혼합니다">
 <meta property="og:description" content="2027년 4월 18일 일요일 · 파주 퍼스트가든">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link href="https://cdn.jsdelivr.net/gh/fonts-archive/GowunBatang/GowunBatang.css" rel="stylesheet">
+<meta property="og:image" content="https://wedding28.github.io/images/og.jpg">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<script>
+/* ============================================================
+   ✏️ 내용 수정은 이 CONFIG 안에서만 하면 됩니다.
+   ○○○ 로 표시된 곳이 아직 채워야 할 부분입니다.
+   ============================================================ */
+const CONFIG = {
+  draft: false,   // true: 미입력(○○○) 칸을 노란색으로 표시 / 완성 후 false 로 바꾸기
+
+  groom: { name: "이원진", order: "차남", father: "이창길", mother: "김경희",
+           phone: "010-7942-7047", fatherPhone: "", motherPhone: "" },
+  bride: { name: "장서영", order: "삼녀", father: "장지혁", mother: "박미경",
+           phone: "010-6374-8327", fatherPhone: "", motherPhone: "" },
+
+  date: { year: 2027, month: 4, day: 18, hour: 11, minute: 0, confirmed: true },   // 24시간제. 시간을 확인하면 confirmed 를 true 로
+  venue: {
+    name: "퍼스트가든",
+    hall: "가우디움홀",                       // 예: 파티가든 / 해피가든
+    address: "경기 파주시 탑삭골길 260",
+    tel: "",
+  },
+
+  greeting: [
+    "봄볕이 정원 가득 내려앉는 날,",
+    "저희 두 사람이 한 길을 걷기 시작합니다.",
+    "",
+    "푸른 잔디 위에서 나누는 약속에",
+    "함께하시어 축복해 주시면",
+    "더없는 기쁨으로 간직하겠습니다.",
+  ],
+
+  // 📷 사진은 코드 수정 없이 파일만 올리면 자동으로 들어갑니다.
+  //   표지 사진  → images/cover.jpg   (표지 맨 위. 위쪽이 밝은 사진이 글씨가 잘 보임)
+  //   갤러리     → images/01.jpg, images/02.jpg, 03.jpg … 번호 순서대로 (최대 60장, 중간 번호가 비면 거기서 멈춤)
+  //   위 규칙 대신 직접 지정하고 싶으면 아래 배열에 파일 경로를 적으세요.
+  photoFolder: "images/",
+  gallery: [],
+
+  transport: [
+    { title: "자가용", body: "내비게이션 '퍼스트가든' 검색\n주차장 무료 이용" },
+    { title: "셔틀버스", body: "운정역 2번 출구 ↔ 퍼스트가든 (무료)\n갈 때 2회 (30분 간격) · 올 때 1회" },
+    { title: "대중교통", body: "지하철 운정역 2번 출구에서 셔틀버스를 이용해 주세요" },
+  ],
+  rainNotice: "야외 예식으로 진행되며, 우천 시 실내에서 진행됩니다.",
+
+  accounts: {
+    groom: [
+      { role: "신랑", name: "이원진", bank: "국민은행", number: "94160200471820", kakaopay: "" },
+    ],
+    bride: [
+      { role: "신부", name: "장서영", bank: "국민은행", number: "50900201301504", kakaopay: "" },
+    ],
+  },
+
+  naverMapKey: "bd3sb4xk4a",                 // 네이버 지도 Client ID (Secret 은 넣지 않기)
+  mapPoint: { lat: 37.732256, lng: 126.794065 },   // 퍼스트가든 위치
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbwGQRoUIs4NszbGAtaL-Prvah1Z2Kxxb-o_1K6Py_i5HziqLEV_rOsDM550bU6ylkwV-A/exec",   // 참석 회신 저장용 구글 Apps Script 주소 (연결 전에는 비워 두기)
+  siteUrl: "https://wedding28.github.io/",
+};
+</script>
+
 <style>
-  :root { --ink:#3a352f; --sub:#8a8178; --bg:#faf8f4; --line:#e4ddd2; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html, body { height:100%; }
-  body {
-    background:var(--bg); color:var(--ink);
-    font-family:"Gowun Batang", "Noto Serif KR", serif;
-    display:flex; align-items:center; justify-content:center;
-    text-align:center; padding:32px 24px;
-    -webkit-font-smoothing:antialiased;
+  :root{
+    --bg:#faf8f4; --paper:#ffffff; --ink:#3a352f; --sub:#857c72; --faint:#b9b0a5;
+    --line:#e7e0d5; --sage:#7b8a68; --sage-soft:#eef1e8; --rose:#b9877a;
+    --serif:"Nanum Myeongjo","Noto Serif KR",serif; --latin:"Cormorant Garamond",Georgia,serif;
+    --w:460px;
   }
-  main { max-width:360px; width:100%; }
-  .eyebrow { font-size:12px; letter-spacing:.35em; color:var(--sub); }
-  h1 { font-size:26px; font-weight:400; margin:28px 0 8px; line-height:1.5; }
-  .rule { width:32px; height:1px; background:var(--line); margin:32px auto; }
-  .info { font-size:15px; line-height:2; }
-  .note { margin-top:40px; font-size:13px; color:var(--sub); line-height:1.8; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:#efebe4;color:var(--ink);font-family:var(--serif);font-size:15px;line-height:1.9;
+       -webkit-font-smoothing:antialiased;word-break:keep-all}
+  .page{max-width:var(--w);margin:0 auto;background:var(--bg);overflow:hidden;
+        box-shadow:0 0 40px rgba(60,50,40,.06)}
+  section{padding:88px 28px;text-align:center;position:relative}
+  section+section{border-top:1px solid var(--line)}
+  .eyebrow{font-family:var(--latin);font-size:13px;letter-spacing:.32em;color:var(--sage);text-transform:uppercase}
+  h2{font-weight:400;font-size:21px;margin:10px 0 36px;letter-spacing:.02em}
+  .muted{color:var(--sub)}
+  .small{font-size:13px}
+  .ph{background:#fff3b0;border-radius:3px;padding:0 3px;box-shadow:0 0 0 1px #f0d96a inset}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  a{color:inherit}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* cover */
+  .cover{padding:0 0 56px}
+  .hero{position:relative;margin-bottom:34px}
+  .cover-photo{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+  .hero-title{position:absolute;left:0;right:0;top:5%;color:var(--ink)}
+  .cover .date-top{font-family:var(--latin);font-size:14px;letter-spacing:.34em;color:var(--sub)}
+  .script{font-family:"Pinyon Script",cursive;font-size:clamp(34px,11vw,48px);line-height:1.3;white-space:nowrap}
+  .names{font-size:23px;letter-spacing:.16em;display:flex;align-items:center;gap:14px;justify-content:center}
+  .names .amp{font-family:var(--latin);font-style:italic;color:var(--rose);font-size:26px}
+  .cover .when{margin-top:18px;font-size:14px;color:var(--sub);line-height:1.8}
+  .scroll-hint{margin-top:44px;font-family:var(--latin);font-size:11px;letter-spacing:.3em;color:var(--faint)}
+  .scroll-hint i{display:block;width:1px;height:34px;background:var(--faint);margin:10px auto 0;
+                 animation:drip 2.2s ease-in-out infinite;transform-origin:top}
+  @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+  /* greeting */
+  .greeting p{font-size:15.5px;line-height:2.2}
+  .leaf{width:28px;margin:0 auto 22px;display:block;opacity:.8}
+  .family{margin-top:48px;display:grid;gap:10px;font-size:15px}
+  .family .row{display:flex;justify-content:center;align-items:baseline;gap:6px}
+  .family .parents{color:var(--sub)}
+  .family .rel{font-size:13px;color:var(--sub);white-space:nowrap;margin:0 4px}
+  .heart{color:var(--rose)}
+  .family b{font-weight:700;font-size:17px;letter-spacing:.04em}
+  .pill{display:inline-flex;align-items:center;gap:8px;margin-top:36px;padding:11px 22px;border:1px solid var(--line);
+        border-radius:999px;background:var(--paper);font-size:14px;transition:background .2s}
+  .pill:active{background:var(--sage-soft)}
+  .contacts{display:none;margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px 18px;text-align:left}
+  .contacts.open{display:block}
+  .contacts .c{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .contacts .c:last-child{border-bottom:0}
+  .contacts .c span em{font-style:normal;color:var(--sub);font-size:12px;margin-right:6px}
+  .icons a{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sage-soft);margin-left:6px;text-decoration:none}
+  .icons svg{width:16px;height:16px;stroke:var(--sage);fill:none;stroke-width:1.6}
+
+  /* calendar */
+  .bigdate{font-size:17px;line-height:1.9}
+  .cal{margin:34px auto 0;max-width:320px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0 14px}
+  .cal .grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;font-family:var(--latin);font-size:16px}
+  .cal .dow{font-family:var(--serif);font-size:12px;color:var(--sub);padding-bottom:8px}
+  .cal .sun{color:var(--rose)}
+  .cal .d{height:38px;display:grid;place-items:center}
+  .cal .today span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--sage);color:#fff}
+  .count{display:flex;justify-content:center;gap:8px;margin-top:36px}
+  .count div{width:62px;padding:10px 0;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
+  .count b{display:block;font-family:var(--latin);font-size:24px;font-weight:500;line-height:1.2}
+  .count small{font-size:10px;letter-spacing:.18em;color:var(--sub);font-family:var(--latin)}
+  .dday{margin-top:22px;font-size:14px}
+  .dday em{font-style:normal;color:var(--rose)}
+
+  /* gallery */
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .gal button{aspect-ratio:1;overflow:hidden;border-radius:4px;background:#ebe5db}
+  .gal img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+  .gal .empty{display:grid;place-items:center;color:var(--faint);font-family:var(--latin);font-size:11px;letter-spacing:.2em;
+              background:repeating-linear-gradient(45deg,#efe9df 0 8px,#f4efe7 8px 16px)}
+  .lightbox{position:fixed;inset:0;background:rgba(20,18,15,.94);display:none;align-items:center;justify-content:center;z-index:50}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:86vh}
+  .lightbox .x{position:absolute;top:16px;right:18px;color:#fff;font-size:28px;line-height:1}
+  .lightbox .nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:34px;padding:16px}
+  .lightbox .prev{left:4px}.lightbox .next{right:4px}
+  .lightbox .n{position:absolute;bottom:20px;color:#ccc;font-family:var(--latin);letter-spacing:.2em;font-size:13px}
+
+  /* location */
+  .venue-name{font-size:18px}
+  .venue-addr{margin-top:4px;font-size:14px;color:var(--sub)}
+  .mapcard{margin:28px 0 14px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+  #nmap{height:280px;display:none}
+  .maptabs{display:flex;border-bottom:1px solid var(--line)}
+  .maptabs button{flex:1;padding:11px 0;font-size:13px;color:var(--sub)}
+  .maptabs button.on{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--sage)}
+  .panes{display:grid;grid-template-columns:100%}
+  .pane{grid-area:1/1;min-width:0}
+  .pane.off{visibility:hidden}
+  .pane>svg{display:block;width:100%;height:auto}
+  .root_daum_roughmap{width:100%!important;line-height:normal;text-align:left}
+  .mapbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .mapbtns a,.mapbtns button{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 4px;border:1px solid var(--line);
+        border-radius:12px;background:var(--paper);font-size:13px;text-decoration:none}
+  .mapbtns i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .info{margin-top:40px;text-align:left}
+  .info dl{padding:18px 0;border-bottom:1px solid var(--line)}
+  .info dl:first-child{border-top:1px solid var(--line)}
+  .info dt{font-size:14px;font-weight:700;margin-bottom:4px;color:var(--sage)}
+  .info dd{font-size:14px;color:var(--ink);white-space:pre-line;line-height:1.8}
+  .notice{margin-top:24px;padding:16px 18px;border-radius:14px;background:var(--sage-soft);font-size:13.5px;line-height:1.8;text-align:left;display:flex;gap:10px}
+  .notice svg{flex:none;width:18px;height:18px;margin-top:3px;stroke:var(--sage);fill:none;stroke-width:1.6}
+
+  /* accounts */
+  .acc{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--paper);text-align:left;overflow:hidden}
+  .acc>button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;font-size:15px}
+  .acc>button svg{width:14px;height:14px;stroke:var(--sub);fill:none;stroke-width:1.6;transition:transform .3s}
+  .acc.open>button svg{transform:rotate(180deg)}
+  .acc .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+  .acc.open .body{grid-template-rows:1fr}
+  .acc .body>div{overflow:hidden}
+  .acct{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-top:1px solid var(--line);gap:10px}
+  .acct .who{font-size:12px;color:var(--sub)}
+  .acct .num{font-size:14px}
+  .acct .btns{display:flex;gap:6px;flex:none}
+  .mini{font-size:12px;padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+  .mini.kp{background:#ffeb00;border-color:#f0dc00;color:#3a1d1d}
+
+  /* rsvp */
+  .rsvp-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:30px 22px}
+  .rsvp-card p{font-size:14.5px;line-height:2}
+  .btn{display:inline-block;margin-top:22px;padding:13px 30px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;letter-spacing:.04em}
+  .sheet{position:fixed;inset:0;background:rgba(30,26,22,.45);display:none;align-items:flex-end;justify-content:center;z-index:40}
+  .sheet.open{display:flex}
+  .sheet form{width:100%;max-width:var(--w);background:var(--bg);border-radius:22px 22px 0 0;padding:26px 24px calc(26px + env(safe-area-inset-bottom));
+              text-align:left;animation:up .35s ease}
+  @keyframes up{from{transform:translateY(100%)}}
+  .sheet h3{font-weight:400;font-size:18px;text-align:center;margin-bottom:20px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:12.5px;color:var(--sub);margin-bottom:6px}
+  .field input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:var(--paper);color:var(--ink)}
+  .seg{display:flex;gap:6px}
+  .seg input{display:none}
+  .seg label{flex:1;text-align:center;padding:11px 0;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:14px;margin:0;cursor:pointer}
+  .seg input:checked+label{background:var(--sage);border-color:var(--sage);color:#fff}
+  .sheet .actions{display:flex;gap:8px;margin-top:22px}
+  .sheet .actions button{flex:1;padding:14px;border-radius:12px;font-size:15px}
+  .sheet .cancel{background:#ebe6de}.sheet .submit{background:var(--ink);color:#fff}
+
+  /* share + footer */
+  .share{display:flex;gap:8px;justify-content:center}
+  .share button{display:flex;align-items:center;gap:8px;padding:12px 20px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:14px}
+  .share svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:1.6}
+  footer{padding:48px 20px 60px;text-align:center;font-family:var(--latin);font-size:12px;letter-spacing:.22em;color:var(--faint)}
+
+  .toast{position:fixed;left:50%;bottom:40px;transform:translate(-50%,20px);background:rgba(40,36,32,.92);color:#fff;padding:11px 20px;border-radius:999px;
+         font-size:13.5px;opacity:0;transition:.3s;pointer-events:none;z-index:60;white-space:nowrap}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
-<main>
-  <p class="eyebrow">WEDDING INVITATION</p>
-  <h1>모바일 청첩장을<br>준비하고 있습니다</h1>
-  <div class="rule"></div>
-  <p class="info">2027년 4월 18일 일요일<br>파주 퍼스트가든</p>
-  <p class="note">곧 이 주소에서 자세한 안내를 전해드릴게요.<br>찾아주셔서 감사합니다.</p>
-</main>
+<div class="page" id="app">
+
+  <!-- 1. 표지 -->
+  <section class="cover">
+    <div class="hero">
+      <img class="cover-photo" src="images/cover.jpg" alt="신랑 신부 사진">
+      <div class="hero-title">
+        <p class="date-top" id="coverDate"></p>
+        <p class="script">We're getting married</p>
+      </div>
+    </div>
+    <div class="names"><span data-t="groom.name"></span><span class="amp">&amp;</span><span data-t="bride.name"></span></div>
+    <p class="when" id="coverWhen"></p>
+    <p class="scroll-hint">SCROLL<i></i></p>
+  </section>
+
+  <!-- 2. 인사말 -->
+  <section class="greeting">
+    <svg class="leaf reveal" viewBox="0 0 40 40"><path d="M20 36V14M20 22c-6-1-10-6-10-12 6 0 10 5 10 12zm0-4c5-1 9-5 9-11-5 0-9 4-9 11z" fill="none" stroke="#7b8a68" stroke-width="1.3"/></svg>
+    <p class="eyebrow reveal">Invitation</p>
+    <h2 class="reveal">소중한 분들을 초대합니다</h2>
+    <div class="reveal" id="greetingText"></div>
+    <div class="family reveal" id="family"></div>
+    <button class="pill reveal" id="contactBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      연락하기
+    </button>
+    <div class="contacts" id="contacts"></div>
+  </section>
+
+  <!-- 3. 예식 일시 -->
+  <section>
+    <p class="eyebrow reveal">Wedding Day</p>
+    <h2 class="reveal">예식 일시</h2>
+    <p class="bigdate reveal" id="bigDate"></p>
+    <div class="cal reveal"><div class="grid" id="cal"></div></div>
+    <div class="count reveal" id="count">
+      <div><b id="cD">0</b><small>DAYS</small></div>
+      <div><b id="cH">0</b><small>HOUR</small></div>
+      <div><b id="cM">0</b><small>MIN</small></div>
+      <div><b id="cS">0</b><small>SEC</small></div>
+    </div>
+    <p class="dday reveal" id="dday"></p>
+  </section>
+
+  <!-- 4. 갤러리 -->
+  <section>
+    <p class="eyebrow reveal">Gallery</p>
+    <h2 class="reveal">우리의 순간</h2>
+    <div class="gal reveal" id="gal"></div>
+  </section>
+
+  <!-- 5. 오시는 길 -->
+  <section>
+    <p class="eyebrow reveal">Location</p>
+    <h2 class="reveal">오시는 길</h2>
+    <p class="venue-name reveal" id="venueName"></p>
+    <p class="venue-addr reveal" id="venueAddr"></p>
+    <div class="mapcard reveal">
+      <div class="maptabs">
+        <button type="button" class="on" data-pane="naverPane">네이버지도</button>
+        <button type="button" data-pane="kakaoPane">카카오맵</button>
+      </div>
+      <div class="panes">
+        <div class="pane" id="naverPane">
+          <div id="nmap"></div>
+          <svg viewBox="0 0 400 220" aria-label="약도">
+        <rect width="400" height="220" fill="#f3efe7"/>
+        <path d="M-10 150 C80 140 120 95 200 100 S330 70 410 60" stroke="#fff" stroke-width="16" fill="none"/>
+        <path d="M-10 150 C80 140 120 95 200 100 S330 70 410 60" stroke="#e2d9cb" stroke-width="1" fill="none" stroke-dasharray="6 6"/>
+        <path d="M200 100 L215 230" stroke="#fff" stroke-width="10" fill="none"/>
+        <g fill="#e4ead9"><ellipse cx="90" cy="60" rx="55" ry="30"/><ellipse cx="320" cy="160" rx="70" ry="38"/><ellipse cx="260" cy="30" rx="40" ry="18"/></g>
+        <g transform="translate(232 128)">
+          <circle r="22" fill="#7b8a68" opacity=".15"/><circle r="7" fill="#7b8a68"/>
+        </g>
+        <text x="232" y="170" text-anchor="middle" font-family="Nanum Myeongjo, serif" font-size="13" fill="#3a352f">퍼스트가든</text>
+        <text x="16" y="208" font-family="Nanum Myeongjo, serif" font-size="10" fill="#a59c90">약도 · 실제 지도는 아래 버튼으로 확인해 주세요</text>
+      </svg>
+        </div>
+        <div class="pane off" id="kakaoPane">
+          <!-- 카카오맵 지도 퍼가기 -->
+          <div id="daumRoughmapContainer1797850541368" class="root_daum_roughmap root_daum_roughmap_landing"></div>
+          <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
+          <script charset="UTF-8">
+            if (window.daum && daum.roughmap && daum.roughmap.Lander) {
+              new daum.roughmap.Lander({
+                "timestamp": "1797850541368",
+                "key": "74fxrvn2gzk",
+                "mapWidth": String(document.getElementById("kakaoPane").clientWidth || 360),
+                "mapHeight": "250"
+              }).render();
+            } else {
+              document.getElementById("daumRoughmapContainer1797850541368").textContent = "지도를 불러오지 못했어요. 아래 카카오맵 버튼을 눌러 주세요.";
+            }
+          </script>
+        </div>
+      </div>
+    </div>
+    <div class="mapbtns reveal">
+      <a id="naverBtn" target="_blank" rel="noopener"><i style="background:#03c75a"></i>네이버지도</a>
+      <a id="kakaoBtn" target="_blank" rel="noopener"><i style="background:#fee500;box-shadow:0 0 0 1px #e0c900"></i>카카오맵</a>
+      <button id="copyAddr"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>주소 복사</button>
+    </div>
+    <div class="info reveal" id="transport"></div>
+    <div class="notice reveal">
+      <svg viewBox="0 0 24 24"><path d="M20 16.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/><path d="M8 19v2M8 13v2M12 21v2M12 15v2M16 19v2M16 13v2"/></svg>
+      <span id="rain"></span>
+    </div>
+  </section>
+
+  <!-- 6. 마음 전하실 곳 -->
+  <section>
+    <p class="eyebrow reveal">Gift</p>
+    <h2 class="reveal">마음 전하실 곳</h2>
+    <p class="muted small reveal" style="margin-bottom:26px">참석이 어려우신 분들을 위해 기재하였습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
+    <div id="accounts" class="reveal"></div>
+  </section>
+
+  <!-- 7. 참석 여부 -->
+  <section>
+    <p class="eyebrow reveal">R.S.V.P.</p>
+    <h2 class="reveal">참석 의사 전달</h2>
+    <div class="rsvp-card reveal">
+      <p>원활한 예식 준비를 위해<br>참석 여부를 미리 알려주시면 감사하겠습니다.</p>
+      <button class="btn" id="rsvpOpen">참석 여부 전달하기</button>
+    </div>
+  </section>
+
+  <!-- 8. 공유 -->
+  <section style="padding-top:64px;padding-bottom:40px">
+    <div class="share reveal">
+      <button id="shareBtn"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>공유하기</button>
+      <button id="copyLink"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>링크 복사</button>
+    </div>
+  </section>
+  <footer id="foot"></footer>
+</div>
+
+<!-- 갤러리 크게 보기 -->
+<div class="lightbox" id="lb">
+  <button class="x" aria-label="닫기">×</button>
+  <button class="nav prev" aria-label="이전">‹</button>
+  <img alt="">
+  <button class="nav next" aria-label="다음">›</button>
+  <span class="n"></span>
+</div>
+
+<!-- 참석 여부 입력 -->
+<div class="sheet" id="sheet">
+  <form id="rsvpForm" novalidate>
+    <h3>참석 의사 전달</h3>
+    <div class="field"><label>어느 분의 하객이신가요?</label>
+      <div class="seg"><input type="radio" name="side" id="s1" value="신랑측" checked><label for="s1">신랑측</label>
+                       <input type="radio" name="side" id="s2" value="신부측"><label for="s2">신부측</label></div></div>
+    <div class="field"><label>참석 여부</label>
+      <div class="seg"><input type="radio" name="attend" id="a1" value="참석" checked><label for="a1">참석할게요</label>
+                       <input type="radio" name="attend" id="a2" value="불참"><label for="a2">어려워요</label></div></div>
+    <div class="field"><label for="nm">성함</label><input id="nm" name="name" placeholder="성함을 입력해 주세요" autocomplete="name"></div>
+    <div class="field"><label for="ct">함께 오시는 인원 (본인 포함)</label><input id="ct" name="count" type="number" min="1" value="1" inputmode="numeric"></div>
+    <div class="field"><label>식사 여부</label>
+      <div class="seg"><input type="radio" name="meal" id="m1" value="식사" checked><label for="m1">식사 예정</label>
+                       <input type="radio" name="meal" id="m2" value="미정"><label for="m2">미정</label>
+                       <input type="radio" name="meal" id="m3" value="안함"><label for="m3">안 함</label></div></div>
+    <div class="actions"><button type="button" class="cancel" id="rsvpClose">닫기</button><button type="submit" class="submit">전달하기</button></div>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const C = CONFIG, $ = s => document.querySelector(s);
+  const DOW = ["일","월","화","수","목","금","토"];
+  const d = C.date, wedding = new Date(d.year, d.month - 1, d.day, d.hour, d.minute);
+  const dow = DOW[wedding.getDay()];
+  const ampm = d.hour < 12 ? "오전" : d.hour === 12 ? "낮" : "오후", h12 = ((d.hour + 11) % 12) + 1;
+  const timeKo = `${ampm} ${h12}시${d.minute ? " " + d.minute + "분" : ""}${d.confirmed ? "" : " (○ 시간 확인)"}`;
+  const pad = n => String(n).padStart(2, "0");
+
+  // 미입력 표시: ○ 가 들어간 글자를 노란색으로
+  const mark = s => {
+    const span = document.createElement("span");
+    span.textContent = s;
+    if (C.draft && /○|0000-0000/.test(s)) span.className = "ph";
+    return span;
+  };
+  const put = (el, s) => { el.textContent = ""; el.append(mark(s)); };
+  const get = path => path.split(".").reduce((o, k) => o[k], C);
+  document.querySelectorAll("[data-t]").forEach(el => put(el, get(el.dataset.t)));
+  const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1800); };
+  const copy = async (text, msg) => {
+    try { await navigator.clipboard.writeText(text); }
+    catch { const ta = document.createElement("textarea"); ta.value = text; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+    toast(msg);
+  };
+
+  // 표지
+  $("#coverDate").textContent = `${d.year}. ${pad(d.month)}. ${pad(d.day)}. ${["SUN","MON","TUE","WED","THU","FRI","SAT"][wedding.getDay()]}`;
+  const where = `${C.venue.name} ${C.venue.hall}`;
+  $("#coverWhen").append(`${d.year}년 ${d.month}월 ${d.day}일 ${dow}요일 `, mark(timeKo), document.createElement("br"), mark(where));
+  // 인사말
+  const g = $("#greetingText");
+  C.greeting.forEach(line => { const p = document.createElement("p"); p.textContent = line || "\u00a0"; g.append(p); });
+  const fam = $("#family");
+  [["groom","아들"],["bride","딸"]].forEach(([k]) => {
+    const s = C[k], row = document.createElement("div"); row.className = "row";
+    const par = document.createElement("span"); par.className = "parents";
+    par.append(mark(s.father), " · ", mark(s.mother));
+    const rel = document.createElement("span"); rel.className = "rel"; rel.textContent = "의 " + s.order;
+    const b = document.createElement("b"); b.append(mark(s.name));
+    row.append(par, rel, b); fam.append(row);
+  });
+  const phoneIcons = n => n ? `<span class="icons"><a href="tel:${n}" aria-label="전화"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a><a href="sms:${n}" aria-label="문자"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a></span>` : "";
+  const cts = $("#contacts");
+  [["groom","신랑"],["bride","신부"]].forEach(([k, label]) => {
+    const s = C[k];
+    [[label, s.name, s.phone], [label + " 아버지", s.father, s.fatherPhone], [label + " 어머니", s.mother, s.motherPhone]]
+      .filter(r => r[2]).forEach(([who, name, ph]) => {
+        const c = document.createElement("div"); c.className = "c";
+        const sp = document.createElement("span"); const em = document.createElement("em"); em.textContent = who;
+        sp.append(em, mark(name)); c.append(sp); c.insertAdjacentHTML("beforeend", phoneIcons(ph)); cts.append(c);
+      });
+  });
+  $("#contactBtn").onclick = () => cts.classList.toggle("open");
+
+  // 예식 일시 + 달력
+  const bd = $("#bigDate");
+  bd.append(`${d.year}년 ${d.month}월 ${d.day}일 ${dow}요일 `, mark(timeKo), document.createElement("br"));
+  bd.append(mark(where));
+  const cal = $("#cal");
+  DOW.forEach((w, i) => cal.insertAdjacentHTML("beforeend", `<div class="dow${i === 0 ? " sun" : ""}">${w}</div>`));
+  const first = new Date(d.year, d.month - 1, 1).getDay(), last = new Date(d.year, d.month, 0).getDate();
+  for (let i = 0; i < first; i++) cal.insertAdjacentHTML("beforeend", `<div class="d"></div>`);
+  for (let n = 1; n <= last; n++) {
+    const sun = (first + n - 1) % 7 === 0;
+    cal.insertAdjacentHTML("beforeend", `<div class="d${sun ? " sun" : ""}${n === d.day ? " today" : ""}"><span>${n}</span></div>`);
+  }
+  const tick = () => {
+    let ms = wedding - new Date();
+    const dd = $("#dday");
+    const n1 = `${C.groom.name}`, n2 = `${C.bride.name}`;
+    if (ms <= 0) { $("#count").style.display = "none"; dd.textContent = `${n1}, ${n2}의 결혼식에 함께해 주셔서 감사합니다.`; return; }
+    const D = Math.floor(ms / 864e5), H = Math.floor(ms / 36e5) % 24, M = Math.floor(ms / 6e4) % 60, S = Math.floor(ms / 1e3) % 60;
+    $("#cD").textContent = D; $("#cH").textContent = pad(H); $("#cM").textContent = pad(M); $("#cS").textContent = pad(S);
+    dd.textContent = "";
+    const heart = document.createElement("span"); heart.className = "heart"; heart.textContent = "\u00a0♥\u00a0";
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const dDay = Math.round((new Date(d.year, d.month - 1, d.day) - today) / 864e5);
+    dd.append(mark(n1), heart, mark(n2), "의 결혼식 ");
+    const em = document.createElement("em"); em.textContent = dDay === 0 ? "D-DAY" : `D-${dDay}`; dd.append(em);
+  };
+  tick(); setInterval(tick, 1000);
+
+  // 갤러리
+  const gal = $("#gal");
+  const exists = src => new Promise(res => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = src; });
+  const findPhotos = async () => {
+    if (C.gallery.length) return C.gallery;
+    const found = [];
+    for (let i = 1; i <= 60; i++) {
+      const src = `${C.photoFolder}${pad(i)}.jpg`;
+      if (!(await exists(src))) break;
+      found.push(src);
+    }
+    return found;
+  };
+  const buildGallery = photos => {
+    if (!photos.length) {
+      for (let i = 0; i < 9; i++) gal.insertAdjacentHTML("beforeend", `<button class="empty" tabindex="-1">PHOTO</button>`);
+      return;
+    }
+    const lb = $("#lb"), img = lb.querySelector("img"); let cur = 0;
+    const show = i => { cur = (i + photos.length) % photos.length; img.src = photos[cur]; lb.querySelector(".n").textContent = `${cur + 1} / ${photos.length}`; };
+    photos.forEach((src, i) => {
+      const b = document.createElement("button"); b.innerHTML = `<img src="${src}" loading="lazy" alt="">`;
+      b.onclick = () => { show(i); lb.classList.add("open"); }; gal.append(b);
+    });
+    lb.querySelector(".x").onclick = () => lb.classList.remove("open");
+    lb.querySelector(".prev").onclick = () => show(cur - 1);
+    lb.querySelector(".next").onclick = () => show(cur + 1);
+    let sx = 0; lb.addEventListener("touchstart", e => sx = e.touches[0].clientX, { passive: true });
+    lb.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); });
+    lb.onclick = e => { if (e.target === lb) lb.classList.remove("open"); };
+  };
+  findPhotos().then(buildGallery);
+
+  // 오시는 길
+  put($("#venueName"), where);
+  put($("#venueAddr"), C.venue.address);
+  const q = encodeURIComponent(C.venue.name + " " + C.venue.address);
+  $("#naverBtn").href = `https://map.naver.com/p/search/${encodeURIComponent(C.venue.address)}`;
+  $("#kakaoBtn").href = `https://map.kakao.com/link/search/${encodeURIComponent(C.venue.address)}`;
+  $("#copyAddr").onclick = () => copy(C.venue.address, "주소가 복사되었습니다");
+  const tr = $("#transport");
+  C.transport.forEach(t => {
+    const dl = document.createElement("dl"), dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = t.title; dd.append(mark(t.body)); dl.append(dt, dd); tr.append(dl);
+  });
+  put($("#rain"), C.rainNotice);
+
+  // 네이버 지도 (불러오지 못하면 약도 그림을 그대로 보여 줌)
+  if (C.naverMapKey) {
+    const box = $("#nmap"), sketch = box.parentElement.querySelector(":scope>svg");
+    const fallback = () => { box.style.display = "none"; sketch.style.display = ""; };
+    window.navermap_authFailure = fallback;
+    const sc = document.createElement("script");
+    sc.src = `https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${C.naverMapKey}`;
+    sc.onerror = fallback;
+    sc.onload = () => {
+      try {
+        box.style.display = "block"; sketch.style.display = "none";
+        const pos = new naver.maps.LatLng(C.mapPoint.lat, C.mapPoint.lng);
+        const map = new naver.maps.Map(box, { center: pos, zoom: 15, scrollWheel: false, draggable: false, pinchZoom: true });
+        new naver.maps.Marker({ position: pos, map, title: C.venue.name });
+      } catch { fallback(); }
+    };
+    document.head.append(sc);
+  }
+
+  // 지도 탭 전환
+  document.querySelectorAll(".maptabs button").forEach(btn => btn.onclick = () => {
+    document.querySelectorAll(".maptabs button").forEach(b => b.classList.toggle("on", b === btn));
+    document.querySelectorAll(".pane").forEach(p => p.classList.toggle("off", p.id !== btn.dataset.pane));
+  });
+
+  // 계좌
+  const acc = $("#accounts");
+  [["groom","신랑측"],["bride","신부측"]].forEach(([k, label]) => {
+    const box = document.createElement("div"); box.className = "acc";
+    box.innerHTML = `<button>${label} 계좌번호<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="body"><div></div></div>`;
+    const inner = box.querySelector(".body>div");
+    C.accounts[k].forEach(a => {
+      const row = document.createElement("div"); row.className = "acct";
+      const left = document.createElement("div");
+      const who = document.createElement("div"); who.className = "who"; who.append(a.role + " ", mark(a.name));
+      const num = document.createElement("div"); num.className = "num"; num.append(mark(`${a.bank} ${a.number}`));
+      left.append(who, num);
+      const btns = document.createElement("div"); btns.className = "btns";
+      const cp = document.createElement("button"); cp.className = "mini"; cp.textContent = "복사";
+      cp.onclick = () => copy(`${a.bank} ${a.number} ${a.name}`, "계좌번호가 복사되었습니다"); btns.append(cp);
+      if (a.kakaopay) { const kp = document.createElement("a"); kp.className = "mini kp"; kp.href = a.kakaopay; kp.target = "_blank"; kp.textContent = "pay"; btns.append(kp); }
+      row.append(left, btns); inner.append(row);
+    });
+    box.querySelector("button").onclick = () => box.classList.toggle("open");
+    acc.append(box);
+  });
+
+  // 참석 여부
+  const sheet = $("#sheet");
+  $("#rsvpOpen").onclick = () => sheet.classList.add("open");
+  $("#rsvpClose").onclick = () => sheet.classList.remove("open");
+  sheet.onclick = e => { if (e.target === sheet) sheet.classList.remove("open"); };
+  $("#rsvpForm").onsubmit = async e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    if (!f.get("name").trim()) { toast("성함을 입력해 주세요"); return; }
+    if (!C.rsvpEndpoint) { toast("초안이라 아직 저장되지 않아요 (연결 전)"); sheet.classList.remove("open"); return; }
+    try {
+      await fetch(C.rsvpEndpoint, { method: "POST", mode: "no-cors", body: new URLSearchParams([...f, ["time", new Date().toISOString()]]) });
+      toast("전달되었습니다. 감사합니다!"); e.target.reset(); sheet.classList.remove("open");
+    } catch { toast("전송에 실패했어요. 잠시 후 다시 시도해 주세요"); }
+  };
+
+  // 공유
+  $("#copyLink").onclick = () => copy(C.siteUrl, "링크가 복사되었습니다");
+  $("#shareBtn").onclick = async () => {
+    if (navigator.share) { try { await navigator.share({ title: document.title, url: C.siteUrl }); } catch {} }
+    else copy(C.siteUrl, "링크가 복사되었습니다");
+  };
+  $("#foot").textContent = `${d.year}.${pad(d.month)}.${pad(d.day)} · WEDDING`;
+
+  // 스크롤하면 나타나기
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+})();
+</script>
 </body>
 </html>
