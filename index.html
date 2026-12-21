@@ -14,7 +14,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
 
 <script>
 /* ============================================================
@@ -32,9 +32,9 @@ const CONFIG = {
   date: { year: 2027, month: 4, day: 18, hour: 11, minute: 0, confirmed: true },   // 24시간제. 시간을 확인하면 confirmed 를 true 로
   venue: {
     name: "퍼스트가든",
-    hall: "가우디움홀",                       // 예: 파티가든 / 해피가든
+    hall: "파티가든",                       // 예: 파티가든 / 해피가든
     address: "경기 파주시 탑삭골길 260",
-    tel: "",
+    tel: "031-957-6861",
   },
 
   greeting: [
@@ -58,7 +58,7 @@ const CONFIG = {
     { title: "셔틀버스", body: "운정역 2번 출구 ↔ 퍼스트가든 (무료)\n갈 때 2회 (30분 간격) · 올 때 1회" },
     { title: "대중교통", body: "지하철 운정역 2번 출구에서 셔틀버스를 이용해 주세요" },
   ],
-  rainNotice: "야외 예식으로 진행되며, 우천 시 실내에서 진행됩니다.",
+  rainNotice: "파티가든에서 야외 예식으로 진행되며,\n우천 시에는 가우디움홀에서 진행됩니다.",
 
   accounts: {
     groom: [
@@ -70,7 +70,7 @@ const CONFIG = {
   },
 
   naverMapKey: "bd3sb4xk4a",                 // 네이버 지도 Client ID (Secret 은 넣지 않기)
-  mapPoint: { lat: 37.732130, lng: 126.795396 },   // 퍼스트가든 위치
+  mapPoint: { lat: 37.730360, lng: 126.793090 },   // 가우디움웨딩홀 부근(추정)
   rsvpEndpoint: "https://script.google.com/macros/s/AKfycbwGQRoUIs4NszbGAtaL-Prvah1Z2Kxxb-o_1K6Py_i5HziqLEV_rOsDM550bU6ylkwV-A/exec",   // 참석 회신 저장용 구글 Apps Script 주소 (연결 전에는 비워 두기)
   siteUrl: "https://wedding28.github.io/",
 };
@@ -103,6 +103,8 @@ const CONFIG = {
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  #rain{white-space:pre-line}
 
   /* cover */
   .cover{padding:0 0 56px}
@@ -142,17 +144,18 @@ const CONFIG = {
   /* calendar */
   .bigdate{font-size:17px;line-height:1.9}
   .cal{margin:34px auto 0;max-width:320px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0 14px}
-  .cal .grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;font-family:var(--latin);font-size:16px}
+  .cal .grid{font-variant-numeric:lining-nums;display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;font-family:var(--latin);font-size:16px}
   .cal .dow{font-family:var(--serif);font-size:12px;color:var(--sub);padding-bottom:8px}
   .cal .sun{color:var(--rose)}
   .cal .d{height:38px;display:grid;place-items:center}
   .cal .today span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--sage);color:#fff}
-  .count{display:flex;justify-content:center;gap:8px;margin-top:36px}
-  .count div{width:62px;padding:10px 0;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
-  .count b{display:block;font-family:var(--latin);font-size:24px;font-weight:500;line-height:1.2}
-  .count small{font-size:10px;letter-spacing:.18em;color:var(--sub);font-family:var(--latin)}
-  .dday{margin-top:22px;font-size:14px}
-  .dday em{font-style:normal;color:var(--rose)}
+  .count{display:flex;justify-content:center;margin:38px auto 0;max-width:320px;padding:6px 0}
+  .count div{flex:1}
+  .count div+div{border-left:1px solid var(--line)}
+  .count b{display:block;font-family:var(--latin);font-size:36px;font-weight:300;line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
+  .count small{display:block;margin-top:8px;font-size:9px;letter-spacing:.3em;text-indent:.3em;color:var(--sub);font-family:var(--latin)}
+  .dday{margin-top:26px;font-size:13.5px;color:var(--sub);letter-spacing:.02em}
+  .dday em{font-style:normal;color:var(--rose);font-weight:700}
 
   /* gallery */
   .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
@@ -172,7 +175,9 @@ const CONFIG = {
   .venue-name{font-size:18px}
   .venue-addr{margin-top:4px;font-size:14px;color:var(--sub)}
   .mapcard{margin:28px 0 14px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
-  #nmap{height:280px;display:none}
+  #nmap{height:250px;display:none}
+  .minfo{padding:12px 18px;text-align:left;font-size:13px;line-height:2;border-top:1px solid var(--line)}
+  .minfo b{display:inline-block;width:44px}
   .maptabs{display:flex;border-bottom:1px solid var(--line)}
   .maptabs button{flex:1;padding:11px 0;font-size:13px;color:var(--sub)}
   .maptabs button.on{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--sage)}
@@ -319,6 +324,10 @@ const CONFIG = {
         <text x="232" y="170" text-anchor="middle" font-family="Nanum Myeongjo, serif" font-size="13" fill="#3a352f">퍼스트가든</text>
         <text x="16" y="208" font-family="Nanum Myeongjo, serif" font-size="10" fill="#a59c90">약도 · 실제 지도는 아래 버튼으로 확인해 주세요</text>
       </svg>
+          <div class="minfo">
+            <div><b>주소</b><span id="miAddr"></span></div>
+            <div><b>전화</b><a id="miTel"></a></div>
+          </div>
         </div>
         <div class="pane off" id="kakaoPane">
           <!-- 카카오맵 지도 퍼가기 -->
@@ -486,7 +495,7 @@ const CONFIG = {
     const D = Math.floor(ms / 864e5), H = Math.floor(ms / 36e5) % 24, M = Math.floor(ms / 6e4) % 60, S = Math.floor(ms / 1e3) % 60;
     $("#cD").textContent = D; $("#cH").textContent = pad(H); $("#cM").textContent = pad(M); $("#cS").textContent = pad(S);
     dd.textContent = "";
-    const heart = document.createElement("span"); heart.className = "heart"; heart.textContent = "\u00a0♥\u00a0";
+    const heart = document.createElement("span"); heart.className = "heart"; heart.textContent = "\u00a0&\u00a0";
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const dDay = Math.round((new Date(d.year, d.month - 1, d.day) - today) / 864e5);
     dd.append(mark(n1), heart, mark(n2), "의 결혼식 ");
@@ -553,12 +562,29 @@ const CONFIG = {
       try {
         box.style.display = "block"; sketch.style.display = "none";
         const pos = new naver.maps.LatLng(C.mapPoint.lat, C.mapPoint.lng);
-        const map = new naver.maps.Map(box, { center: pos, zoom: 15, scrollWheel: false, draggable: false, pinchZoom: true });
-        new naver.maps.Marker({ position: pos, map, title: C.venue.name });
+        const map = new naver.maps.Map(box, { center: pos, zoom: 16, scrollWheel: false, draggable: true, pinchZoom: true,
+          zoomControl: true, zoomControlOptions: { position: naver.maps.Position.TOP_RIGHT } });
+        const marker = new naver.maps.Marker({ position: pos, map, title: C.venue.name });
+        new naver.maps.InfoWindow({ content: `<div style="padding:6px 12px;font-size:13px;font-weight:700">${C.venue.name}</div>` }).open(map, marker);
       } catch { fallback(); }
     };
     document.head.append(sc);
   }
+
+  // 지도 아래 주소·전화
+  $("#miAddr").textContent = C.venue.address;
+  $("#miTel").textContent = C.venue.tel;
+  $("#miTel").href = `tel:${C.venue.tel}`;
+  // 카카오맵 퍼가기의 빈 전화번호("-") 채우기
+  const kbox = $("#daumRoughmapContainer1797850541368");
+  const fillTel = () => kbox.querySelectorAll("*").forEach(el => {
+    if (!el.children.length && el.textContent.trim() === "-") {
+      const a = document.createElement("a"); a.href = `tel:${C.venue.tel}`; a.textContent = C.venue.tel;
+      el.textContent = ""; el.append(a);
+    }
+  });
+  new MutationObserver(fillTel).observe(kbox, { childList: true, subtree: true });
+  fillTel();
 
   // 지도 탭 전환
   document.querySelectorAll(".maptabs button").forEach(btn => btn.onclick = () => {
